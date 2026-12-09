@@ -14,7 +14,7 @@ A Typst package and template for creating a Japanese-style résumé (履歴書) 
 typst init @preview/cv-nikudanngo:0.1.1 my-resume
 ```
 
-生成された `main.typ` の隣に画像を置き、`写真: "photo.png",` の行のコメントを外すと、証明写真が入ります。サブフォルダの画像は `写真: "images/photo.png",` のように指定できます。
+証明写真を入れるには、生成された `main.typ` の隣に画像を置き、ファイル冒頭を `#let 写真パス = "photo.png"` に変更します。サブフォルダの画像なら `"images/photo.png"`、写真なしなら `""` を指定します。
 
 または、既存プロジェクトから `履歴書` 関数を直接インポートし、`#show` ルールでドキュメントに適用することもできます。
 

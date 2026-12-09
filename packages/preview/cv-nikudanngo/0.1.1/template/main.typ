@@ -2,17 +2,9 @@
 // 表示が崩れる場合は Noto Serif JP をシステムにインストールしてください。
 // https://fonts.google.com/noto/specimen/Noto+Serif+JP からダウンロードできます。
 
-#import "@preview/cv-nikudanngo:0.1.1": 履歴書 as 履歴書テンプレート
+#import "@preview/cv-nikudanngo:0.1.1": 履歴書
 
-// 写真のパスは、パッケージ側ではなくこのファイルを基準に読み込む。
-#let 履歴書(写真: "", ..設定) = {
-  let 写真データ = if type(写真) == str and 写真 != "" {
-    read(写真, encoding: none)
-  } else {
-    写真
-  }
-  履歴書テンプレート(写真: 写真データ, ..設定)
-}
+#let 写真パス = "" // 例: "photo.png"。写真なしなら空欄。
 
 #show: 履歴書.with(
   姓読み: "りれきしょ",
@@ -21,7 +13,7 @@
   名: "太郎",
   生年月日: "平成xx年xx月xx日",
   年齢: 99,
-  // 写真: "photo.png", // 証明写真を入れる場合は、このファイルと同じフォルダに置く
+  写真: if 写真パス == "" { "" } else { read(写真パス, encoding: none) },
   現住所: (
     ふりがな: "とうきょうとすみだくおしあげ",
     住所: "東京都墨田区押上１丁目１−２",
